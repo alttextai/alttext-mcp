@@ -74,7 +74,7 @@ export class OAuthStore {
           if (typeof oldValue === "string" && oldValue !== value) tx.del(index(field, oldValue));
           if (typeof value === "string") {
             if (ttl === undefined) tx.set(index(field, value), id);
-            else tx.set(index(field, value), id, { EX: ttl });
+            else tx.set(index(field, value), id, { expiration: { type: "EX", value: ttl } });
           }
         }
         if (typeof payload.grantId === "string") {
@@ -127,7 +127,7 @@ export class OAuthStore {
     value: Record<string, unknown>,
     seconds: number,
   ): Promise<void> {
-    await this.adapter(name).upsert(id, value as AdapterPayload, seconds);
+    await this.adapter(name).upsert(id, value, seconds);
   }
   async get<T>(name: string, id: string): Promise<T | undefined> {
     return (await this.adapter(name).find(id)) as T | undefined;

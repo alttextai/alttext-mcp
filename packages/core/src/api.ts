@@ -186,7 +186,7 @@ export class AltTextApi {
       throw connectionError(err);
     }
 
-    return handleResponse(response) as Promise<BulkCreateResult>;
+    return handleResponse(response);
   }
 
   async scrapePage(opts: ScrapePageOptions): Promise<ScrapeResult> {
