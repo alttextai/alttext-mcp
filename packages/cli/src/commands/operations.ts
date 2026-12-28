@@ -201,7 +201,7 @@ async function keyPage(
 
 function cell(value: unknown): string {
   if (value === null || value === undefined) return "";
-  return typeof value === "object" ? JSON.stringify(value) : String(value as string | number);
+  return typeof value === "string" ? value : JSON.stringify(value);
 }
 
 function tokenCell(context: Context, key: Target): string {
@@ -329,7 +329,7 @@ async function execute(
 
   const result = await runOperation(operation, api, input);
   if (TOKEN_OPERATIONS.has(operation.name)) {
-    printIssued(context, operation, result.structured as Target);
+    printIssued(context, operation, result.structured);
   } else if (context.json) {
     writeJson(context.io, result.structured);
   } else {

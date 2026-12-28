@@ -43,7 +43,7 @@ interface KeyringModule {
 async function loadKeychain(): Promise<Keychain | null> {
   let keyring: KeyringModule;
   try {
-    keyring = (await import("@napi-rs/keyring")) as KeyringModule;
+    keyring = await import("@napi-rs/keyring");
   } catch {
     return null;
   }

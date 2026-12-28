@@ -28,7 +28,7 @@ function toGenerateOptions(args: Record<string, unknown>): GenerateOptions {
       opts[camelKey] = args[snakeKey];
     }
   }
-  return opts as GenerateOptions;
+  return opts;
 }
 
 export const generateAltText = defineOperation({
