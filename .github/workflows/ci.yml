@@ -10,6 +10,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Fail if an AltText.ai API key is committed
+        run: |
+          if git grep -lE "atai_[A-Za-z0-9]{39}|(ALTTEXT_API_KEY|X-API-Key)['\"]?[]:=) ]+['\"]?[A-Za-z0-9]{32}([^A-Za-z0-9]|$)"; then
+            echo "::error::These files contain an AltText.ai API key. Revoke the key, then remove it."
+            exit 1
+          fi
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
