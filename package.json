@@ -29,7 +29,7 @@
     "@types/oidc-provider": "9.12.1",
     "eslint": "^9.0.0",
     "eslint-config-prettier": "^10.0.0",
-    "prettier": "^3.4.0",
+    "prettier": "^3.10.3",
     "shx": "^0.4.0",
     "tsup": "^8.5.1",
     "typescript": "^5.8.2",
