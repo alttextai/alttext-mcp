@@ -9,7 +9,7 @@ jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Fail if an AltText.ai API key is committed
         run: |
           if git grep -lE "atai_[A-Za-z0-9]{39}|(ALTTEXT_API_KEY|X-API-Key)['\"]?[]:=) ]+['\"]?[A-Za-z0-9]{32}([^A-Za-z0-9]|$)"; then
